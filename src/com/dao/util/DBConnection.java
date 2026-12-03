@@ -19,7 +19,7 @@ public class DBConnection
 			con = DriverManager.getConnection(url,user,pass);
 			
 		}
-		catch(SQLException e)
+		catch(Exception e)
 		{
 			e.printStackTrace();
 		}
