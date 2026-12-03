@@ -13,7 +13,7 @@ public class createTableDemo {
 		{
 			Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/DB1","root","root");
 			Statement st =con.createStatement();
-			st.execute("create table student(id int, name varchar(20), marks float)");
+			st.execute("create table employees(id int, name varchar(20), salary float)");
 			System.out.println("Table created");
 			
 		}
