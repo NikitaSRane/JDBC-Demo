@@ -8,7 +8,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.Statement;
 
-public class Demo {
+public class CreateDatabaseDemo {
 
 	public static void main(String[] args) {
 		try
