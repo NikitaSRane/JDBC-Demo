@@ -16,13 +16,10 @@ public class InsertQueryParamaterDemo1 {
 		Student s2=new Student(12,"Riya",78.65f);
 		
 		List<Student> list = Arrays.asList(s1,s2);
-		
-		try
+		String sql="insert into student values(?,?,?)";
+		try(Connection con= DriverManager.getConnection("jdbc:mysql://localhost:3306/DB1","root","root");
+			PreparedStatement st= con.prepareStatement(sql))
 		{
-			Connection con= DriverManager.getConnection("jdbc:mysql://localhost:3306/DB1","root","root");
-			String sql="insert into student values(?,?,?)";
-			
-			PreparedStatement st= con.prepareStatement(sql);
 			
 			for(Student s : list)
 			{
@@ -37,7 +34,7 @@ public class InsertQueryParamaterDemo1 {
 		catch(SQLException e)
 		{
 			e.printStackTrace();
-		}
+		}  // try-with-resources connection closes here
 	}
 
 }
