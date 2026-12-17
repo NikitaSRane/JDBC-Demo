@@ -23,12 +23,14 @@ public class InsertQueryParamaterDemo {
 		
 		List<Student> list = Arrays.asList(s1,s2);
 		
+		Connection con=null;
+		PreparedStatement st=null;
 		try
 		{
-			Connection con= DriverManager.getConnection("jdbc:mysql://localhost:3306/DB1","root","root");
+			con= DriverManager.getConnection("jdbc:mysql://localhost:3306/DB1","root","root");
 			String sql="insert into student values(?,?,?)";
 			
-			PreparedStatement st= con.prepareStatement(sql);
+			st= con.prepareStatement(sql);
 			
 			for(Student s : list)
 			{
@@ -43,6 +45,18 @@ public class InsertQueryParamaterDemo {
 		catch(SQLException e)
 		{
 			e.printStackTrace();
+		}
+		finally
+		{
+			try
+			{
+			if(st != null) st.close();
+			if(con != null) con.close();
+			}
+			catch(SQLException e)
+			{
+				e.printStackTrace();
+			}
 		}
 	}
 
